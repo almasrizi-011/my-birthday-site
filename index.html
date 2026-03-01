@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Birthday Surprise</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial;
+        background: black;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      /* Pages */
+      .page {
+        display: none;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+      }
+
+      /* Page 1 */
+      #page1 {
+        display: flex;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      }
+      button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        margin-top: 30px;
+        cursor: pointer;
+      }
+
+      /* Fireworks */
+      .firework {
+        position: fixed;
+        font-size: 35px;
+        animation: boom 1s linear;
+      }
+      @keyframes boom {
+        0% {
+          transform: scale(0);
+        }
+        100% {
+          transform: scale(3);
+          opacity: 0;
+        }
+      }
+
+      /* Cake */
+      .cake {
+        width: 300px;
+        height: 180px;
+        background: #ffb6c1;
+        border-radius: 30px 30px 15px 15px;
+        position: relative;
+        margin-top: 30px;
+        box-shadow: 0 0 20px #ff4d6d;
+      }
+      .cake-top {
+        position: absolute;
+        width: 100%;
+        height: 40px;
+        top: -40px;
+        background: #ffe5e5;
+        border-radius: 30px 30px 0 0;
+      }
+      .candle {
+        width: 12px;
+        height: 50px;
+        background: white;
+        position: absolute;
+        top: -50px;
+        border-radius: 2px;
+      }
+      .flame {
+        width: 12px;
+        height: 18px;
+        background: orange;
+        border-radius: 50%;
+        position: absolute;
+        top: -18px;
+        animation: flameAnim 0.5s infinite alternate;
+      }
+      @keyframes flameAnim {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Smoke effect when candle blown */
+      .smoke {
+        position: absolute;
+        top: -25px;
+        left: -5px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(200, 200, 200, 0.5);
+        animation: smokeRise 1s forwards;
+      }
+      @keyframes smokeRise {
+        0% {
+          transform: translateY(0px) scale(0.5);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-50px) scale(2);
+          opacity: 0;
+        }
+      }
+
+      /* I LOVE YOU text on cake */
+      #cake-text {
+        position: absolute;
+        top: 50px;
+        width: 100%;
+        text-align: center;
+        font-size: 24px;
+        font-weight: bold;
+        color: red;
+      }
+
+      /* Romantic message */
+      #message {
+        width: 70%;
+        font-size: 22px;
+        line-height: 35px;
+        margin-top: 30px;
+      }
+
+      /* Final I LOVE YOU */
+      #final-love {
+        display: none;
+        font-size: 60px;
+        color: red;
+        margin-top: 30px;
+        animation: zoom 2s infinite alternate;
+      }
+      @keyframes zoom {
+        from {
+          transform: scale(1);
+        }
+        to {
+          transform: scale(1.3);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1 -->
+    <div id="page1" class="page">
+      <h1>🎁 Birthday Surprise 🎁</h1>
+      <h2>For Rana Muhammad Tayyab ❤️</h2>
+      <button onclick="nextPage(2)">Click Here</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2" class="page">
+      <h1>🎂 Make a Wish 🎂</h1>
+      <div class="cake">
+        <div class="cake-top"></div>
+        <div class="candle" style="left: 30px"><div class="flame"></div></div>
+        <div class="candle" style="left: 70px"><div class="flame"></div></div>
+        <div class="candle" style="left: 110px"><div class="flame"></div></div>
+        <div class="candle" style="left: 150px"><div class="flame"></div></div>
+        <div class="candle" style="left: 190px"><div class="flame"></div></div>
+        <div id="cake-text">I LOVE YOU ❤️</div>
+      </div>
+      <button onclick="nextPage(3)">Next ❤️</button>
+      <button onclick="nextPage(1)">Back</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3" class="page">
+      <h1>💖 Happy Birthday 💖</h1>
+      <div id="message"></div>
+      <div id="final-love">I LOVE YOU ❤️</div>
+      <button onclick="nextPage(2)">Back</button>
+    </div>
+
+    <script>
+      // Page navigation
+      function nextPage(num) {
+        document
+          .querySelectorAll(".page")
+          .forEach((p) => (p.style.display = "none"));
+        document.getElementById("page" + num).style.display = "flex";
+
+        if (num === 3) {
+          startMessage();
+        }
+      }
+
+      // Fireworks (bigger + colorful)
+      setInterval(fireworks, 500);
+      function fireworks() {
+        let f = document.createElement("div");
+        f.className = "firework";
+        let colors = ["#ff4d6d", "#ffd700", "#00ffea", "#ff00ff", "#00ff00"];
+        f.style.color = colors[Math.floor(Math.random() * colors.length)];
+        f.innerHTML = "✨";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 90 + "vh";
+        f.style.fontSize = 20 + Math.random() * 20 + "px";
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+      }
+
+      // Candle hover smoke effect
+      document.querySelectorAll(".candle").forEach((candle) => {
+        candle.addEventListener("mouseenter", () => {
+          let smoke = document.createElement("div");
+          smoke.className = "smoke";
+          candle.appendChild(smoke);
+          candle.querySelector(".flame").style.opacity = 0;
+          setTimeout(() => smoke.remove(), 1000);
+        });
+      });
+
+      // Romantic message word by word
+      let text =
+        "Happy Birthday Rana Muhammad Tayyab ❤️ You are the most special person in my life. Every moment with you feels magical. I feel so lucky to have you. May Allah always keep you safe and happy. Forever Yours, Nimra ❤️";
+      let index = 0;
+      function startMessage() {
+        document.getElementById("message").innerHTML = "";
+        document.getElementById("final-love").style.display = "none";
+        index = 0;
+        showNextWord();
+      }
+      function showNextWord() {
+        let words = text.split(" ");
+        if (index < words.length) {
+          document.getElementById("message").innerHTML += words[index] + " ";
+          index++;
+          setTimeout(showNextWord, 350);
+        } else {
+          setTimeout(() => {
+            document.getElementById("final-love").style.display = "block";
+          }, 500);
+        }
+      }
+    </script>
+  </body>
+</html>
